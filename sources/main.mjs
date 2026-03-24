@@ -21,16 +21,16 @@ const userConfig = {
 }
 
 let token = process.env.TOKEN;
-let matchID = null;
+let matchID = process.env.MATCHID;
 
 // setup th team
-// if (token === "") {
-//     let response = await createGroup(`${regTeamURL}`, "POST", userConfig);
-//     // result
-//     console.log(response);
-//     token = response.token;
-//     console.log("Token:", token);
-// }
+if (token === "") {
+    let response = await createGroup(`${regTeamURL}`, "POST", userConfig);
+    // result
+    console.log(response);
+    token = response.token;
+    console.log("Token:", token);
+}
 
 let response = null;
 
@@ -43,8 +43,10 @@ if (matchID === null) {
 }
 
 // join match
-const joinMatchURL = `${baseURL}/matches/${matchID}/join`;
-response = await makeRequest(`${joinMatchURL}`, "POST", token);
+if (matchID) {
+    const joinMatchURL = `${baseURL}/matches/${matchID}/join`;
+    response = await makeRequest(`${joinMatchURL}`, "POST", token);
+}
 
 
 
