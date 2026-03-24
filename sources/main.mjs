@@ -32,13 +32,20 @@ let matchID = null;
 //     console.log("Token:", token);
 // }
 
+let response = null;
 
 // start a match
 if (matchID === null) {
     console.log(`Starting match...`);
-    let response = await makeRequest(`${matchURL}`, "POST", token);
+    response = await makeRequest(`${matchURL}`, "POST", token);
     console.log(response);
     matchID = response.matchId;
 }
+
+// join match
+const joinMatchURL = `${baseURL}/matches/${matchID}/join`;
+response = await makeRequest(`${joinMatchURL}`, "POST", token);
+
+
 
 console.log(`Match ID: ${matchID}`);
